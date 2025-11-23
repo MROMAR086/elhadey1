@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الهدي المحمدي – متجر المنظفات الاحترافي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Login Form -->
+  <form id="loginForm" style="max-width:300px; margin:50px auto; display:flex; flex-direction:column; gap:10px;">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+  </form>
+
+  <!-- Full site content hidden until login -->
+  <div id="siteContent" style="display:none;">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="logo-mark">هـ</div>
+          <div class="brand-text">
+            <div class="brand-name">الهدي المحمدي</div>
+            <div class="brand-tag">نظافة متقدمة — جودة لا تُضاهى</div>
+          </div>
+        </div>
+
+        <nav class="main-nav">
+          <ul>
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#products">منتجات</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+          </ul>
+        </nav>
+
+        <div class="actions">
+          <button id="openCartBtn" class="cart-btn">السلة (<span id="cartCount">0</span>)</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-full">
+      <div class="hero-content">
+        <h1>الهدي المحمدي</h1>
+        <p>منظفات احترافية للمنزل والمصانع — نظافة بأعلى معايير الجودة</p>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="container section">
+      <div class="section-head">
+        <h2>منتجاتنا</h2>
+        <div class="controls">
+          <input id="searchInput" type="text" placeholder="ابحث عن منتج..." />
+          <select id="filterSelect" style="display:none;"></select>
+          <select id="sortSelect">
+            <option value="default">ترتيب</option>
+            <option value="price-asc">الأرخص أولًا</option>
+            <option value="price-desc">الأغلى أولًا</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="productsGrid"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container section">
+      <h2>من نحن</h2>
+      <p>الهدي المحمدي هو متجر متخصص في منظفات عالية الأداء...</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container section">
+      <h2>تواصل معنا</h2>
+      <form id="contactForm" style="max-width:400px; display:flex; flex-direction:column; gap:10px;">
+        <label for="name">اسمك</label>
+        <input type="text" id="name" required>
+
+        <label for="email">بريدك الإلكتروني</label>
+        <input type="email" id="email" required>
+
+        <label for="message">رسالتك</label>
+        <textarea id="message" required></textarea>
+
+        <button type="submit" class="btn primary" style="padding:10px; background:#28a745; color:white; border:none; cursor:pointer;">
+          أرسل
+        </button>
+      </form>
+      <p id="formStatus"></p>
+    </section>
+
+    <!-- Cart Panel -->
+    <aside class="cart-panel" id="cartPanel">
+      <h3>سلة المشتريات</h3>
+      <div id="cartItems"></div>
+      <div class="cart-footer">
+        <div>المجموع: <strong id="cartTotal">0</strong> ج.م</div>
+        <button class="btn primary" id="checkoutBtn">الدفع</button>
+      </div>
+    </aside>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+      <div class="modal-dialog">
+        <img id="modalImg" alt="">
+        <div class="modal-body">
+          <h4 id="modalTitle"></h4>
+          <div class="price" id="modalPrice"></div>
+          <p id="modalDesc"></p>
+          <div class="modal-actions">
+            <input id="modalQty" type="number" value="1" min="1">
+            <button class="btn primary" id="addToCartModal">أضف للسلة</button>
+            <button class="btn outline" id="closeModal">إغلاق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+  <script>
+    // Multiple users login without server
+    const users = [
+      { username: "omar", password: "1" },
+      { username: "omar", password: "2" },
+      { username: "hamza", password: "1" },
+      { username: "admin", password: "123" } // add as many as you want
+    ];
+
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  const validUser = users.find(user => user.username === username && user.password === password);
+
+  if(validUser){
+    // Hide login form
+    document.getElementById('loginForm').style.display = 'none';
+    
+    // Show site content with fade-in
+    const site = document.getElementById('siteContent');
+    site.style.display = 'block';
+    setTimeout(() => {
+      site.classList.add('show');
+    }, 50); // small timeout to trigger transition
+  } else {
+    alert("Wrong username or password!");
+  }
+});
+
+  </script>
+
+</body>
+</html>
